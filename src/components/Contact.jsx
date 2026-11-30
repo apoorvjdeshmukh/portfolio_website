@@ -2,18 +2,14 @@ import Icon from './Icon'
 import { personal } from '../data/content'
 import CopyEmail from './CopyEmail'
 import Reveal from './Reveal'
-import ResumeCard from './ResumeCard'
-import { useMagnetic } from '../hooks/useMagnetic'
+import ResumeRequest from './ResumeRequest'
 import styles from './Contact.module.css'
 
 export default function Contact() {
-  const primaryRef = useMagnetic()
-  const ghostRef = useMagnetic()
-
   return (
-    <section className={styles.section} data-act="4">
+    <section className={styles.section} data-act="4" id="contact">
       <div className={styles.inner}>
-        <Reveal><ResumeCard /></Reveal>
+        <Reveal><ResumeRequest /></Reveal>
         <Reveal>
           <div className={styles.card}>
             <p className={styles.label}>Let's build something</p>
@@ -24,12 +20,11 @@ export default function Contact() {
               Open to PM &amp; Senior PM roles and consulting engagements — particularly AI-native products, 0-to-1 builds, and regulated environments: fintech, healthcare, and logistics.
             </p>
             <div className={styles.cta}>
-              <CopyEmail ref={primaryRef} data-magnetic className={styles.btnPrimary}>
-                <Icon name="send" /> Get in touch
-              </CopyEmail>
+              <a href={`mailto:${personal.email}`} className={styles.btnPrimary}>
+                <Icon name="mail" /> Email me
+              </a>
+              <CopyEmail className={styles.btnGhost}>Copy email</CopyEmail>
               <a
-                ref={ghostRef}
-                data-magnetic
                 href={personal.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -38,6 +33,7 @@ export default function Contact() {
                 <Icon name="brand-linkedin" /> LinkedIn
               </a>
             </div>
+            <p className={styles.address}>{personal.email}</p>
           </div>
         </Reveal>
       </div>

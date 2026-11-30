@@ -8,17 +8,20 @@ export default function Toast({ message, onDone }) {
   useEffect(() => {
     if (!message) return
     setVisible(true)
-    const hide = setTimeout(() => setVisible(false), 2500)
-    const clear = setTimeout(onDone, 3000)
+    const hide = setTimeout(() => setVisible(false), 3500)
+    const clear = setTimeout(onDone, 4000)
     return () => { clearTimeout(hide); clearTimeout(clear) }
   }, [message, onDone])
 
-  if (!message) return null
-
+  // The status region stays on the page so screen readers announce each new message.
   return (
-    <div className={`${styles.toast} ${visible ? styles.show : styles.hide}`}>
-      <span className={styles.icon}><Icon name="circle-check-filled" /></span>
-      {message}
+    <div role="status" aria-live="polite">
+      {message && (
+        <div className={`${styles.toast} ${visible ? styles.show : styles.hide}`}>
+          <span className={styles.icon}><Icon name="circle-check-filled" /></span>
+          {message}
+        </div>
+      )}
     </div>
   )
 }

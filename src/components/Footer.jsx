@@ -10,7 +10,8 @@ export default function Footer() {
         <div className={styles.links}>
           <a href={personal.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href={personal.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-          <CopyEmail>Email</CopyEmail>
+          <a href={`mailto:${personal.email}`}>Email me</a>
+          <CopyEmail>Copy email</CopyEmail>
         </div>
       </div>
     </footer>
