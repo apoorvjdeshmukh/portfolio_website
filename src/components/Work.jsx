@@ -84,17 +84,17 @@ function DetailBody({ item, compact = false }) {
 export default function Work() {
   const [filter, setFilter] = useSessionState('work.filter', 'All')
   const [selectedId, setSelectedId] = useSessionState('work.selected', items[0].id)
-  const [openId, setOpenId] = useSessionState('work.open', items[0].id)
+  const [openId, setOpenId] = useSessionState('work.open', null)
 
   const visible = items.filter((item) => matches(item, filter))
   const activeId = visible.some((item) => item.id === selectedId) ? selectedId : visible[0]?.id
 
   const pickFilter = (next) => {
     setFilter(next)
+    setOpenId(null)
     const first = items.find((item) => matches(item, next))
     if (first) {
       setSelectedId(first.id)
-      setOpenId(first.id)
     }
   }
 
