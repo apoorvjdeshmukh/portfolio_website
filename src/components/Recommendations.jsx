@@ -32,11 +32,9 @@ function CardContent({ r }) {
 export default function Recommendations() {
   const [index, setIndex] = useState(0)
   const [direction, setDirection] = useState(1)
-  const [paused, setPaused] = useState(false)
   const [minHeight, setMinHeight] = useState(0)
   const total = recommendations.length
   const r = recommendations[index]
-  const timerRef = useRef(null)
   const measureRef = useRef(null)
 
   useEffect(() => {
@@ -49,22 +47,8 @@ export default function Recommendations() {
   const next = () => { setDirection(1); setIndex(i => (i + 1) % total) }
   const goTo = (i) => { setDirection(i > index ? 1 : -1); setIndex(i) }
 
-  useEffect(() => {
-    if (total <= 1 || paused) return
-    timerRef.current = setInterval(() => {
-      setDirection(1)
-      setIndex(i => (i + 1) % total)
-    }, 4000)
-    return () => clearInterval(timerRef.current)
-  }, [paused, total])
-
   return (
-    <Reveal
-      as="section"
-      className={styles.section}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
+    <Reveal as="section" className={styles.section}>
       {/* Hidden offscreen container used only to measure all card heights on mount */}
       <div
         ref={measureRef}
@@ -92,7 +76,7 @@ export default function Recommendations() {
         )}
       </div>
 
-      <div className={styles.cardViewport} style={minHeight ? { minHeight } : undefined}>
+      <div className={styles.cardViewport} style={minHeight ? { minHeight } : undefined} aria-live="polite">
         <div className={styles.card} key={index} data-dir={direction === 1 ? 'next' : 'prev'}>
           <CardContent r={r} />
         </div>
@@ -107,6 +91,7 @@ export default function Recommendations() {
               className={i === index ? styles.dotActive : styles.dot}
               onClick={() => goTo(i)}
               aria-label={`Go to recommendation ${i + 1}`}
+              aria-current={i === index ? 'true' : undefined}
             />
           ))}
         </div>

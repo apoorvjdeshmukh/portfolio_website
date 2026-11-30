@@ -17,7 +17,7 @@ export default function UnionPlatformDiagram() {
               <div className={c('barFill', 'barBad')} style={{ width: '60%' }}>60% completion</div>
             </div>
           </div>
-          <p className={S.note}>40+ interviews revealed users weren’t confused — <strong>they were bored before they got started</strong>.</p>
+          <p className={S.note}>30+ interviews revealed users weren’t confused — <strong>they were bored before they got started</strong>.</p>
         </div>
       </div>
 
@@ -54,7 +54,7 @@ export default function UnionPlatformDiagram() {
         </div>
       </div>
 
-      <p className={S.caption}>Consumer · iOS & Android · 40+ user interviews</p>
+      <p className={S.caption}>Consumer · iOS & Android · 30+ user interviews</p>
     </div>
   )
 }

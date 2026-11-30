@@ -1,6 +1,5 @@
 import Icon from '../components/Icon'
 import { Link } from 'react-router-dom'
-import { useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { blogPosts } from '../data/blog'
 import Nav from '../components/Nav'
@@ -9,7 +8,6 @@ import Reveal from '../components/Reveal'
 import styles from './Blog.module.css'
 
 export default function Blog() {
-  useEffect(() => { window.scrollTo(0, 0) }, [])
   const posts = Object.entries(blogPosts)
 
   return (

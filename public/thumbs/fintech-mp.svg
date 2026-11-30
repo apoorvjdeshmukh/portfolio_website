@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="-apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="640" height="400" fill="#FFE4D0"/>
+  <text x="48" y="100" font-size="44" font-weight="700" fill="#1C1210">Regulated by design</text>
+  <text x="48" y="142" font-size="24" fill="#6B5A52">UAE investment marketplace</text>
+  <path d="M212 262H240M402 262H430" stroke="#B83D10" stroke-width="6"/>
+  <g fill="#FFF8F2" stroke="#FF6B35" stroke-width="4">
+    <rect x="48" y="202" width="164" height="120" rx="18"/>
+    <rect x="238" y="202" width="164" height="120" rx="18"/>
+    <rect x="428" y="202" width="164" height="120" rx="18"/>
+  </g>
+  <g font-size="26" font-weight="700" fill="#1C1210" text-anchor="middle">
+    <text x="130" y="272">KYC</text>
+    <text x="320" y="272">Approval</text>
+    <text x="510" y="272">Credits</text>
+  </g>
+</svg>

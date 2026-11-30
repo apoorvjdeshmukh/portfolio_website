@@ -1,15 +1,26 @@
+import { useState } from 'react'
 import Icon from './Icon'
 import { experience, education, certifications } from '../data/content'
 import Reveal from './Reveal'
 import styles from './Experience.module.css'
 
+const SHOWN_ON_PHONE = 2
+
 export default function Experience() {
+  const [showAll, setShowAll] = useState(false)
+  const hiddenCount = experience.length - SHOWN_ON_PHONE
+
   return (
-    <section className={styles.section}>
+    <section className={styles.section} id="experience">
       <Reveal><p className="section-label">Experience</p></Reveal>
       <div className={styles.list}>
         {experience.map((e, i) => (
-          <Reveal key={i} as="div" className={styles.item} style={{ '--i': i }}>
+          <Reveal
+            key={i}
+            as="div"
+            className={`${styles.item} ${i >= SHOWN_ON_PHONE && !showAll ? styles.earlier : ''}`}
+            style={{ '--i': i }}
+          >
             <p className={styles.period}>{e.period}</p>
             <div className={styles.content}>
               <p className={styles.role}>{e.role}</p>
@@ -21,6 +32,11 @@ export default function Experience() {
           </Reveal>
         ))}
       </div>
+      {hiddenCount > 0 && (
+        <button type="button" className={styles.more} aria-expanded={showAll} onClick={() => setShowAll((v) => !v)}>
+          {showAll ? 'Hide earlier roles' : `Show ${hiddenCount} earlier roles`}
+        </button>
+      )}
       <Reveal>
         <div className={styles.bottom}>
           <div>

@@ -86,6 +86,6 @@
   .table th, .table td { padding: 7px 6px; }
 }
 
-.back { font-size: 13px; font-weight: 600; color: var(--accent); }
+.back { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 600; color: var(--accent-text); }
 
 @media (max-width: 640px) { .container { padding: 1.5rem 1rem 3rem; } }

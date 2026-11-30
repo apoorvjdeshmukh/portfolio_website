@@ -7,8 +7,8 @@ export default function Craft() {
   return (
     <section className={styles.section} data-act="3">
       <div className={styles.inner}>
-        <Stack />
         <Experience />
+        <Stack />
         <Recommendations />
       </div>
     </section>

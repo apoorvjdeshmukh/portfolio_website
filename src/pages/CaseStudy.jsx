@@ -1,6 +1,6 @@
 import Icon from '../components/Icon'
 import { useParams, Navigate, Link } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { caseStudies, projects } from '../data/content'
 import Nav from '../components/Nav'
@@ -15,6 +15,8 @@ import SnugFlowDiagram from '../components/diagrams/SnugFlowDiagram'
 import PaymentReconFlowDiagram from '../components/diagrams/PaymentReconFlowDiagram'
 import Contact from '../components/Contact'
 import Reveal from '../components/Reveal'
+import CaseSections, { CaseContents } from '../components/CaseSections'
+import { track } from '../analytics'
 import styles from './CaseStudy.module.css'
 
 const diagrams = {
@@ -27,21 +29,25 @@ const diagrams = {
   'payment-recon': PaymentReconFlowDiagram,
 }
 
-function renderInline(text) {
-  return text.split(/(\*\*.+?\*\*)/g).map((chunk, i) => {
-    if (chunk.startsWith('**') && chunk.endsWith('**')) {
-      return <mark key={i} className={styles.highlight}>{chunk.slice(2, -2)}</mark>
-    }
-    return chunk
-  })
-}
+const WORDS_PER_MINUTE = 230
+const LONG_CASE_STUDY_WORDS = 600
 
-function NextProjects({ current }) {
-  const others = projects.filter(p => p.id !== current).slice(0, 2)
+const countWords = (text) => text.split(/\s+/).filter(Boolean).length
+
+function RelatedProjects({ current }) {
+  const entry = projects.find(p => p.id === current)
+  const related = (entry?.related || []).map(id => projects.find(p => p.id === id)).filter(Boolean)
   return (
     <Reveal as="div" stagger className={styles.nextGrid}>
-      {others.map((p, i) => (
-        <Link to={`/projects/${p.id}`} key={p.id} className={styles.nextCard} style={{ '--i': i }}>
+      {related.map((p, i) => (
+        <Link
+          to={`/projects/${p.id}`}
+          key={p.id}
+          className={styles.nextCard}
+          style={{ '--i': i }}
+          onClick={() => track('case_study_open', { project: p.id, source: 'related' })}
+        >
+          <img src={p.thumb} alt="" className={styles.nextThumb} width="640" height="400" loading="lazy" />
           <span className={`${styles.company} ${styles[p.companyType]}`}>{p.company}</span>
           <p className={styles.nextTitle}>{p.title}</p>
           <span className={styles.nextLink}>
@@ -57,14 +63,25 @@ export default function CaseStudy() {
   const { id } = useParams()
   const cs = caseStudies[id]
   const [zoomed, setZoomed] = useState(null)
+  // Section numbers the reader has opened, kept per case study
+  const [opened, setOpened] = useState({ id, set: new Set() })
+  const openedSet = opened.id === id ? opened.set : new Set()
 
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [id])
+  const toggleSection = (i, force) => {
+    const next = new Set(openedSet)
+    if (force ?? !next.has(i)) next.add(i)
+    else next.delete(i)
+    setOpened({ id, set: next })
+  }
 
   if (!cs) return <Navigate to="/" replace />
 
   const pageUrl = `https://apoorvdeshmukh.netlify.app/projects/${id}`
+  const project = projects.find(p => p.id === id)
+  const sectionWords = cs.sections.reduce((n, sec) => n + countWords(sec.content), 0)
+  const readingMinutes = Math.max(1, Math.round((sectionWords + countWords(cs.tldr)) / WORDS_PER_MINUTE))
+  const isLong = sectionWords > LONG_CASE_STUDY_WORDS
+  const hasScreenshots = Boolean(cs.screenshots?.length)
 
   return (
     <div className={styles.page}>
@@ -81,6 +98,7 @@ export default function CaseStudy() {
       <div className={styles.container}>
         <Nav />
         <main>
+          <Link to="/#work" className={styles.allWork}>← All work</Link>
           <Reveal>
             <div className={styles.header}>
               <div className={styles.headerMeta}>
@@ -108,12 +126,19 @@ export default function CaseStudy() {
               <div className={styles.metaRow}>
                 <span><Icon name="user" /> {cs.role}</span>
                 <span><Icon name="calendar" /> {cs.timeline}</span>
+                <span><Icon name="notes" /> About {readingMinutes} min read</span>
               </div>
               <div className={styles.tags}>
                 {cs.tags.map(t => <span key={t} className={styles.tag}>{t}</span>)}
               </div>
             </div>
           </Reveal>
+
+          {!hasScreenshots && project && (
+            <Reveal>
+              <img src={project.thumb} alt={project.thumbAlt} className={styles.cover} width="640" height="400" />
+            </Reveal>
+          )}
 
           <Reveal>
             <div className={styles.tldr}>
@@ -130,6 +155,8 @@ export default function CaseStudy() {
               </div>
             ))}
           </Reveal>
+
+          <CaseContents sections={cs.sections} onJump={(i) => toggleSection(i, true)} />
 
           {cs.diagram && diagrams[cs.diagram] && (
             <Reveal>
@@ -174,30 +201,12 @@ export default function CaseStudy() {
             </Reveal>
           )}
 
-          <div className={styles.sections}>
-            {cs.sections.map((s, i) => (
-              <Reveal key={i} as="div" className={styles.section}>
-                <h2 className={styles.sectionHeading}>
-                  <span className={styles.sectionNum}>{String(i + 1).padStart(2, '0')}</span>
-                  {s.heading}
-                </h2>
-                <div className={styles.sectionBody}>
-                  {s.content.split('\n\n').map((para, j) => {
-                    if (/^\d+\./.test(para)) {
-                      return (
-                        <ol key={j} className={styles.ol}>
-                          {para.split('\n').filter(Boolean).map((line, k) => (
-                            <li key={k}>{renderInline(line.replace(/^\d+\.\s*/, ''))}</li>
-                          ))}
-                        </ol>
-                      )
-                    }
-                    return <p key={j}>{renderInline(para)}</p>
-                  })}
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <CaseSections
+            sections={cs.sections}
+            collapsible={isLong}
+            opened={openedSet}
+            onToggle={toggleSection}
+          />
 
           <Reveal>
             <div className={styles.bigWin}>
@@ -212,8 +221,8 @@ export default function CaseStudy() {
           </Reveal>
 
           <div style={{ marginBottom: '2.5rem' }}>
-            <Reveal><p className={styles.sectionLabel} style={{ marginBottom: '1rem' }}>More projects</p></Reveal>
-            <NextProjects current={id} />
+            <Reveal><p className={styles.sectionLabel} style={{ marginBottom: '1rem' }}>Related projects</p></Reveal>
+            <RelatedProjects current={id} />
           </div>
 
           <Contact />

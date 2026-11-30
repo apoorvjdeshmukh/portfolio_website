@@ -21,3 +21,13 @@
   .item { grid-template-columns: 1fr; gap: 0.5rem; }
   .bottom { grid-template-columns: 1fr; }
 }
+.section { scroll-margin-top: 84px; }
+.more { display: none; }
+@media (max-width: 919px) {
+  .earlier { display: none; }
+  .more {
+    display: block; width: 100%; min-height: 48px; margin-top: 8px; cursor: pointer;
+    background: transparent; border: 1px solid var(--border-hover); border-radius: var(--radius-md);
+    color: var(--text-primary); font-family: inherit; font-size: 13px; font-weight: 600;
+  }
+}

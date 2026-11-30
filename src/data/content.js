@@ -9,7 +9,7 @@ export const personal = {
   photo: '/avatar.jpg',
   availability: 'Open to PM & Senior PM roles · Major US cities or Remote · No sponsorship needed',
   headline: ['Building products where', 'AI meets real stakes.'],
-  bio: "Senior PM with 6+ years in product management and 2+ years in data analytics, specializing in AI-native products, agentic workflows, and 0-to-1 builds. I prototype with code, ship production RAG systems, and compress delivery cycles by de-risking decisions early with working software.",
+  bio: "Senior PM with 9 years of experience (6+ in product management and 3 in data analytics), specializing in AI-native products, agentic workflows, and 0-to-1 builds. I prototype with code, ship production RAG systems, and compress delivery cycles by de-risking decisions early with working software.",
   tags: ['AI / ML Products', 'RAG Systems', '0-to-1 Builds', 'FinTech', 'Healthcare', 'Logistics', 'B2B SaaS', 'Compliance Workflows', 'LLM Evals'],
 }
 
@@ -61,54 +61,18 @@ export const metrics = [
   },
 ]
 
+export const projectFilters = ['All', 'AI', 'FinTech', 'Logistics', 'Consumer']
+// Separates paid, professional work from projects built independently
+export const typeFilters = ['Professional work', 'Personal projects']
+
+// Listed by importance, not date. The order here is the order on the site.
 export const projects = [
   {
-    id: 'payment-recon',
-    title: 'Payment Reconciliation Agent: AI Proposes, a Person Approves',
-    company: 'Personal Project',
-    companyType: 'personal',
-    tags: ['AI / ML', 'Agents', 'FinTech', 'Evals', 'Personal Project'],
-    platform: 'Python · Stripe test mode · Claude API',
-    win: 'Built an AI helper that investigates payment mismatches while a person approves every ledger change, on synthetic data. Measured against a rules baseline on 50 labeled cases: 74% to 100% fully resolved (tuned on the same cases), 0 unapproved writes.',
-  },
-  {
-    id: 'snug',
-    title: 'Snug: Never Lose Track of a Book',
-    company: 'Personal Project',
-    companyType: 'personal',
-    tags: ['0-to-1', 'Mobile', 'AI / ML', 'Personal Project'],
-    platform: 'iOS · Android · React Native',
-    win: 'Built and shipped a lending-first library app solo in ~5 work weeks with Claude Code: AI shelf scan chosen by measurement (24 books found vs 13), a return-rate North Star, and a launch that cleared store privacy, safety and review requirements. Free, no ads.',
-  },
-  {
-    id: 'pitch',
-    title: 'Pitch: Interview Prep That Compounds',
-    company: 'Personal Project',
-    companyType: 'personal',
-    tags: ['0-to-1', 'AI / ML', 'Personal Project', 'Open Source'],
-    platform: 'Web · Next.js',
-    win: 'Built and shipped a free, open-source interview prep tool solo — round-specific prep, a reusable STAR story bank, and a one-page Day Before Brief. Self-hosted for cents per campaign versus $100+ subscriptions.',
-  },
-  {
-    id: 'union-platform',
-    title: 'Union Worker Consumer Platform',
-    company: 'Eze Castle Integration',
-    companyType: 'eze',
-    tags: ['Consumer', 'Growth', 'iOS & Android', 'Data & Analytics'],
-    platform: 'iOS & Android · Web',
-    win: 'Drove 150% DAU growth (20K→50K) and 200K+ downloads. Redesigned onboarding from 60→95% completion through 40+ user interviews. Built 300-dimension GCP data warehouse enabling real-time dashboards and experimentation.',
-  },
-  {
-    id: 'fintech-mp',
-    title: 'GCC Investment Marketplace',
-    company: 'AgileCatalyst',
-    companyType: 'agile',
-    tags: ['FinTech', 'Compliance & Regulatory', 'Web'],
-    platform: 'Web',
-    win: 'Led 0-to-1 UAE-regulated investment marketplace — KYC, Stripe credit system, admin approval gates across 6 epics and 20+ features. Cut scope creep 60%, limited delivery delay to 4 weeks vs. projected 2-month overrun.',
-  },
-  {
     id: 'rag',
+    thumb: '/thumbs/rag.svg',
+    thumbAlt: 'Arabic retrieval score rising from 0.12 to 1.0',
+    domains: ['AI', 'FinTech'],
+    related: ['payment-recon', 'fintech-mp'],
     title: 'Bilingual RAG System — GCC FinTech',
     company: 'AgileCatalyst',
     companyType: 'agile',
@@ -117,16 +81,76 @@ export const projects = [
     win: 'Built production bilingual RAG pipeline from scratch. Benchmarked 20+ models. Fixed Arabic retrieval from MRR 0.12 → 1.0 via embedding model switch. 42ms latency, sub-1.2s end-to-end.',
   },
   {
-    id: 'logixa-warehouse',
-    title: 'Logixa Warehouse App',
+    id: 'logixa',
+    thumb: '/thumbs/logixa.jpg',
+    thumbAlt: 'Logixa logistics platform',
+    domains: ['Logistics'],
+    related: ['logixa-drivers', 'logixa-warehouse'],
+    title: 'Logixa',
     company: 'Nurdsoft',
     companyType: 'nurd',
-    tags: ['Compliance & Regulatory', 'Tablet / iOS', '0-to-1'],
-    platform: 'Tablet (iOS)',
-    win: 'Built a tablet-native warehouse app replacing paper staging sheets with RFID scanning and guided location selection — giving warehouse staff a single, auditable flow from intake to freight breakdown.',
+    tags: ['0-to-1', 'Infrastructure', 'Compliance & Regulatory', 'Data & Analytics'],
+    platform: 'Web · GCP',
+    win: 'Replaced spreadsheet chaos with a role-based, multi-persona B2B SaaS platform across 11+ services on GCP — 100% adoption across 5+ departments, tracking accuracy up 70→95%, $500K+ compliance savings per client.',
+  },
+  {
+    id: 'payment-recon',
+    thumb: '/thumbs/payment-recon.jpg',
+    thumbAlt: 'Payment reconciliation review desk',
+    domains: ['AI', 'FinTech'],
+    related: ['rag', 'pitch'],
+    title: 'Payment Reconciliation Agent: AI Proposes, a Person Approves',
+    company: 'Personal Project',
+    companyType: 'personal',
+    tags: ['AI / ML', 'Agents', 'FinTech', 'Evals', 'Personal Project'],
+    platform: 'Python · Stripe test mode · Claude API',
+    win: 'Built an AI helper that investigates payment mismatches while a person approves every ledger change, on synthetic data. Measured against a rules baseline on 50 labeled cases: 74% to 100% fully resolved (tuned on the same cases), 0 unapproved writes.',
+  },
+  {
+    id: 'union-platform',
+    thumb: '/thumbs/union-platform.svg',
+    thumbAlt: 'Daily active users growing from 20K to 50K',
+    domains: ['Consumer'],
+    related: ['snug', 'logixa'],
+    title: 'Union Worker Consumer Platform',
+    company: 'Eze Castle Integration',
+    companyType: 'eze',
+    tags: ['Consumer', 'Growth', 'iOS & Android', 'Data & Analytics'],
+    platform: 'iOS & Android · Web',
+    win: 'Drove 150% DAU growth (20K→50K) and 200K+ downloads. Redesigned onboarding from 60→95% completion through 30+ user interviews. Built 300-dimension GCP data warehouse enabling real-time dashboards and experimentation.',
+  },
+  {
+    id: 'fintech-mp',
+    thumb: '/thumbs/fintech-mp.svg',
+    thumbAlt: 'Investment marketplace flow: KYC, approval, credits',
+    domains: ['FinTech'],
+    related: ['rag', 'payment-recon'],
+    title: 'GCC Investment Marketplace',
+    company: 'AgileCatalyst',
+    companyType: 'agile',
+    tags: ['FinTech', 'Compliance & Regulatory', 'Web'],
+    platform: 'Web',
+    win: 'Led 0-to-1 UAE-regulated investment marketplace — KYC, Stripe credit system, admin approval gates across 6 epics and 20+ features. Cut scope creep 60%, limited delivery delay to 4 weeks vs. projected 2-month overrun.',
+  },
+  {
+    id: 'snug',
+    thumb: '/thumbs/snug.jpg',
+    thumbAlt: 'Snug app screens',
+    domains: ['AI', 'Consumer'],
+    related: ['pitch', 'union-platform'],
+    title: 'Snug: Never Lose Track of a Book',
+    company: 'Personal Project',
+    companyType: 'personal',
+    tags: ['0-to-1', 'Mobile', 'AI / ML', 'Personal Project'],
+    platform: 'iOS · Android · React Native',
+    win: 'Built and shipped a lending-first library app solo in ~5 work weeks with Claude Code: AI shelf scan chosen by measurement (24 books found vs 13), a return-rate North Star, and a launch that cleared store privacy, safety and review requirements. Free, no ads.',
   },
   {
     id: 'logixa-drivers',
+    thumb: '/thumbs/logixa-drivers.jpg',
+    thumbAlt: 'Logixa Drivers app screens',
+    domains: ['Logistics'],
+    related: ['logixa', 'logixa-warehouse'],
     title: 'Logixa Drivers App',
     company: 'Nurdsoft',
     companyType: 'nurd',
@@ -135,13 +159,30 @@ export const projects = [
     win: 'Engineered cross-platform mobile app automating CA Labor Law break compliance and DOT vehicle inspections — eliminated manual tracking errors, delivered 100% verifiable audit trail for legal defense.',
   },
   {
-    id: 'logixa',
-    title: 'Logixa',
+    id: 'pitch',
+    thumb: '/thumbs/pitch.svg',
+    thumbAlt: 'Pitch features: round prep, story bank and Day Before Brief',
+    domains: ['AI'],
+    related: ['snug', 'payment-recon'],
+    title: 'Pitch: Interview Prep That Compounds',
+    company: 'Personal Project',
+    companyType: 'personal',
+    tags: ['0-to-1', 'AI / ML', 'Personal Project', 'Open Source'],
+    platform: 'Web · Next.js',
+    win: 'Built and shipped a free, open-source interview prep tool solo — round-specific prep, a reusable STAR story bank, and a one-page Day Before Brief. Self-hosted for cents per campaign versus $100+ subscriptions.',
+  },
+  {
+    id: 'logixa-warehouse',
+    thumb: '/thumbs/logixa-warehouse.jpg',
+    thumbAlt: 'Logixa Warehouse tablet screens',
+    domains: ['Logistics'],
+    related: ['logixa', 'logixa-drivers'],
+    title: 'Logixa Warehouse App',
     company: 'Nurdsoft',
     companyType: 'nurd',
-    tags: ['0-to-1', 'Infrastructure', 'Compliance & Regulatory', 'Data & Analytics'],
-    platform: 'Web · GCP',
-    win: 'Replaced spreadsheet chaos with a role-based, multi-persona B2B SaaS platform across 11+ services on GCP — 100% adoption across 5+ departments, tracking accuracy up 70→95%, $500K+ compliance savings per client.',
+    tags: ['Compliance & Regulatory', 'Tablet / iOS', '0-to-1'],
+    platform: 'Tablet (iOS)',
+    win: 'Built a tablet-native warehouse app replacing paper staging sheets with RFID scanning and guided location selection — giving warehouse staff a single, auditable flow from intake to freight breakdown.',
   },
 ]
 
@@ -159,7 +200,7 @@ export const stack = [
   {
     icon: 'cloud',
     title: 'Infrastructure & Cloud',
-    items: ['AWS Certified Solutions Architect', 'GCP, Docker, FastAPI, Qdrant', 'Multi-tenant RBAC & data isolation', 'OAuth, OIDC, SSO', 'CI/CD pipelines', 'Stripe payment integration'],
+    items: ['GCP, AWS, Docker, FastAPI, Qdrant', 'Multi-tenant RBAC & data isolation', 'OAuth, OIDC, SSO', 'CI/CD pipelines', 'Stripe payment integration'],
   },
   {
     icon: 'chart-bar',
@@ -170,7 +211,7 @@ export const stack = [
 
 export const experience = [
   {
-    period: 'Jul 2025 – Present',
+    period: 'Jul 2025 – Aug 2026',
     role: 'AI Product Manager',
     company: 'AgileCatalyst.ai',
     type: 'Part-time · Remote',
@@ -199,7 +240,7 @@ export const experience = [
     type: 'Full-time · Boston, USA',
     bullets: [
       'Grew daily active users 20K → 50K (+150%) and downloads to 200K+ on a consumer platform serving union workers.',
-      'Conducted 40+ user interviews; redesigned onboarding flows increasing completion rate 60 → 95%.',
+      'Conducted 30+ user interviews; redesigned onboarding flows increasing completion rate 60 → 95%.',
       'Built GCP data warehouse (300+ dimensions) enabling real-time dashboards and data-driven experimentation.',
     ],
   },
@@ -219,7 +260,6 @@ export const certifications = [
   'Certified Scrum Product Owner (CSPO) — Scrum Alliance',
   'Generative AI for Product Managers — IBM',
   'Building AI-Powered Products — IBM',
-  'AWS Certified Solutions Architect Associate',
 ]
 
 export const education = [
@@ -461,12 +501,12 @@ export const caseStudies = {
     tags: ['Consumer', 'Growth', '0-to-1', 'Data Analytics'],
     diagram: 'union-platform',
     diagramLabel: 'The funnel, before & after',
-    tldr: 'Led product strategy for a consumer platform serving union workers. Drove 150% DAU growth (20K→50K), 200K+ downloads, and lifted onboarding completion from 60% to 95% through 40+ user interviews and a systematic redesign.',
+    tldr: 'Led product strategy for a consumer platform serving union workers. Drove 150% DAU growth (20K→50K), 200K+ downloads, and lifted onboarding completion from 60% to 95% through 30+ user interviews and a systematic redesign.',
     metrics: [
       { value: '+150%', label: 'Daily active user growth (20K → 50K)' },
       { value: '200K+', label: 'Total app downloads' },
       { value: '60→95%', label: 'Onboarding completion rate' },
-      { value: '40+', label: 'User interviews conducted' },
+      { value: '30+', label: 'User interviews conducted' },
     ],
     sections: [
       {
@@ -474,8 +514,8 @@ export const caseStudies = {
         content: 'A consumer platform serving unionized workers was experiencing stagnant engagement and high onboarding drop-off. Despite a growing install base, the majority of new users were abandoning the app before completing setup — silently killing every downstream retention and engagement metric.',
       },
       {
-        heading: 'Discovery — 40+ user interviews',
-        content: 'Rather than guessing at fixes, I ran 40+ structured interviews across diverse worker segments. The signal was consistent: the onboarding flow assumed context new users didn\'t have, required too many steps before delivering any value, and gave no feedback on progress. The first meaningful action was 7 screens deep. Users weren\'t confused — they were bored before they got started.',
+        heading: 'Discovery — 30+ user interviews',
+        content: 'Rather than guessing at fixes, I ran 30+ structured interviews across diverse worker segments. The signal was consistent: the onboarding flow assumed context new users didn\'t have, required too many steps before delivering any value, and gave no feedback on progress. The first meaningful action was 7 screens deep. Users weren\'t confused — they were bored before they got started.',
       },
       {
         heading: 'Onboarding redesign — 60→95% completion',
@@ -490,7 +530,7 @@ export const caseStudies = {
         content: 'Built a 300+ dimension GCP data warehouse enabling real-time dashboards and a repeatable A/B testing framework. This made every subsequent product decision data-backed rather than intuition-driven — and allowed the team to detect and respond to behavioral shifts within hours instead of weeks.',
       },
     ],
-    bigWin: 'Turned a stagnating consumer platform into a growth engine. 40+ user interviews revealed a root-cause onboarding problem that was silently destroying retention. Post-redesign: 60→95% onboarding completion, 150% DAU growth, 200K+ downloads — without changing the core product, just the path into it.',
+    bigWin: 'Turned a stagnating consumer platform into a growth engine. 30+ user interviews revealed a root-cause onboarding problem that was silently destroying retention. Post-redesign: 60→95% onboarding completion, 150% DAU growth, 200K+ downloads — without changing the core product, just the path into it.',
   },
 
   'pitch': {
@@ -553,7 +593,7 @@ export const caseStudies = {
     company: 'Personal Project',
     companyType: 'personal',
     role: 'Solo PM, designer, and engineer, built end-to-end with Claude Code',
-    timeline: '~5 work weeks of active build (23 build days), Jul – Sep 2026',
+    timeline: '~5 work weeks of active build (23 build days), Aug – Oct 2026',
     platform: 'React Native (Expo) · TypeScript · Supabase · Claude · OpenAI',
     tags: ['0-to-1', 'Mobile', 'AI / ML', 'Personal Project', 'Consumer', 'Social'],
     links: [
@@ -591,7 +631,7 @@ export const caseStudies = {
       },
       {
         heading: 'How I built it solo',
-        content: `**Claude Code was the engineering team; I was the product owner, spec-writer and reviewer.** The loop was: write a tight spec with a "Verify" step, let Claude Code implement it, then run it on a real device and in tests before marking the phase done.\n\nWhat made solo tractable:\n\n1. **Specs with verification built in.** Every phase ended with a concrete check, for example unit tests of every analytics aggregation, and a full device test for scanning.\n2. **Fixture-based tests for the logic that's easy to get subtly wrong.** 300+ automated tests across 36 suites.\n3. **A bug triage rule.** Classify every bug as "needs a new native build" or "server-side or over-the-air only", fix the second kind immediately, and batch the first. That kept the release cadence sane.\n4. **A no-native-dependencies-mid-session rule.** Adding one native module once crashed a device build, so it became a rule: flag the rebuild requirement first.\n5. **Deferring infrastructure I didn't need yet.** No staging git branch, no auto-builds and no OAuth until the core app was complete. Over-provisioning is a solo builder's biggest hidden cost.\n\nBy the numbers: about 200 commits, 68 database migrations, 9 server functions and 13 phases, in about 23 active build days spread across Jul – Sep 2026.`,
+        content: `**Claude Code was the engineering team; I was the product owner, spec-writer and reviewer.** The loop was: write a tight spec with a "Verify" step, let Claude Code implement it, then run it on a real device and in tests before marking the phase done.\n\nWhat made solo tractable:\n\n1. **Specs with verification built in.** Every phase ended with a concrete check, for example unit tests of every analytics aggregation, and a full device test for scanning.\n2. **Fixture-based tests for the logic that's easy to get subtly wrong.** 300+ automated tests across 36 suites.\n3. **A bug triage rule.** Classify every bug as "needs a new native build" or "server-side or over-the-air only", fix the second kind immediately, and batch the first. That kept the release cadence sane.\n4. **A no-native-dependencies-mid-session rule.** Adding one native module once crashed a device build, so it became a rule: flag the rebuild requirement first.\n5. **Deferring infrastructure I didn't need yet.** No staging git branch, no auto-builds and no OAuth until the core app was complete. Over-provisioning is a solo builder's biggest hidden cost.\n\nBy the numbers: about 200 commits, 68 database migrations, 9 server functions and 13 phases, in about 23 active build days spread across Aug – Oct 2026.`,
       },
       {
         heading: 'Choosing the model for each job',

@@ -7,7 +7,7 @@
 .nurd { background: var(--accent-light); color: var(--accent-text); }
 .agile { background: var(--accent-secondary-light); color: var(--accent-secondary-text); }
 .eze { background: #EEF4FF; color: #3457D5; }
-.personal { background: #E9FBF0; color: #1F9D55; }
+.personal { background: #E9FBF0; color: #146C3A; }
 .dot { color: var(--text-tertiary); }
 .platform { font-size: 12px; color: var(--text-tertiary); }
 .titleRow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 1rem; }
@@ -131,3 +131,21 @@
 .nextLink i { font-size: 14px; }
 
 @media (max-width: 640px) { .container { padding: 1.5rem 1rem 3rem; } .sectionHeading { font-size: 22px; } .sectionNum { font-size: 15px; } }
+
+.allWork { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 0.75rem; font-size: 13px; font-weight: 600; color: var(--accent-text); }
+.allWork:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cover { display: block; width: 100%; height: auto; border-radius: var(--radius-xl); border: 1px solid var(--border); margin-bottom: 2rem; }
+.contents { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 0 1.25rem; margin-bottom: 2.5rem; background: var(--bg-secondary); }
+.contents summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; }
+.contents summary::after { content: '+'; font-size: 20px; color: var(--accent); }
+.contents[open] summary::after { content: '−'; }
+.contents ol { columns: 2; column-gap: 2rem; padding: 0 0 0.75rem 1.25rem; }
+.contents li { break-inside: avoid; font-size: 13px; color: var(--text-tertiary); }
+.contents a { display: inline-block; padding: 5px 0; color: var(--text-secondary); }
+.contents a:hover { color: var(--accent-text); text-decoration: underline; }
+.sectionHeading { scroll-margin-top: 84px; }
+.fold { margin-top: 1rem; min-height: 40px; padding: 0 16px; cursor: pointer; background: transparent; border: 1px solid var(--border-hover); border-radius: var(--radius-pill); color: var(--accent-text); font-family: inherit; font-size: 13px; font-weight: 600; }
+.fold:hover { background: var(--accent-light); }
+.nextThumb { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; border-radius: var(--radius-md); background: #FFE4D0; }
+.nextCard .company { align-self: flex-start; }
+@media (max-width: 640px) { .contents ol { columns: 1; } }

@@ -1,6 +1,5 @@
 import Icon from '../components/Icon'
 import { useParams, Navigate, Link } from 'react-router-dom'
-import { useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { blogPosts } from '../data/blog'
 import Nav from '../components/Nav'
@@ -11,10 +10,6 @@ import styles from './BlogPost.module.css'
 export default function BlogPost() {
   const { slug } = useParams()
   const post = blogPosts[slug]
-
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [slug])
 
   if (!post) return <Navigate to="/blog" replace />
 
@@ -47,6 +42,7 @@ export default function BlogPost() {
       <div className={styles.container}>
         <Nav />
         <main>
+          <Link to="/blog" className={styles.back}>← All posts</Link>
           <Reveal>
             <div className={styles.tags}>
               {post.tags.map(t => <span key={t} className={styles.tag}>{t}</span>)}

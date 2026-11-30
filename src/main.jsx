@@ -2,11 +2,11 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
-import ReactGA from 'react-ga4'
+import { initAnalytics } from './analytics'
 import App from './App.jsx'
 import './index.css'
 
-ReactGA.initialize('G-QTLZJJNF9Z')
+initAnalytics()
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
