@@ -1,6 +1,6 @@
 export const personal = {
   name: 'Apoorv Jain Deshmukh, CSPO',
-  title: 'Senior Product Manager',
+  title: 'Product Manager',
   location: 'New York, NY',
   email: 'apoorv.jdeshmukh@gmail.com',
   linkedin: 'https://www.linkedin.com/in/apoorvdeshmukh',
@@ -9,7 +9,7 @@ export const personal = {
   photo: '/avatar.jpg',
   availability: 'Open to PM & Senior PM roles · Major US cities or Remote · No sponsorship needed',
   headline: ['Building products where', 'AI meets real stakes.'],
-  bio: "Senior PM with 9 years of experience (6+ in product management and 3 in data analytics), specializing in AI-native products, agentic workflows, and 0-to-1 builds. I prototype with code, ship production RAG systems, and compress delivery cycles by de-risking decisions early with working software.",
+  bio: "PM with 9 years of experience (6+ in product management and 3 in data analytics), specializing in AI-native products, agentic workflows, and 0-to-1 builds. I prototype with code, ship production RAG systems, and compress delivery cycles by de-risking decisions early with working software.",
   tags: ['AI / ML Products', 'RAG Systems', '0-to-1 Builds', 'FinTech', 'Healthcare', 'Logistics', 'B2B SaaS', 'Compliance Workflows', 'LLM Evals'],
 }
 

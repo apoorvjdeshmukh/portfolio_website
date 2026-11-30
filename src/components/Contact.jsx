@@ -1,6 +1,6 @@
 import Icon from './Icon'
 import { personal } from '../data/content'
-import CopyEmail from './CopyEmail'
+import EmailTile from './EmailTile'
 import Reveal from './Reveal'
 import ResumeRequest from './ResumeRequest'
 import styles from './Contact.module.css'
@@ -20,10 +20,7 @@ export default function Contact() {
               Open to PM &amp; Senior PM roles and consulting engagements — particularly AI-native products, 0-to-1 builds, and regulated environments: fintech, healthcare, and logistics.
             </p>
             <div className={styles.cta}>
-              <a href={`mailto:${personal.email}`} className={styles.btnPrimary}>
-                <Icon name="mail" /> Email me
-              </a>
-              <CopyEmail className={styles.btnGhost}>Copy email</CopyEmail>
+              <EmailTile large />
               <a
                 href={personal.linkedin}
                 target="_blank"

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Icon from './Icon'
 import { personal } from '../data/content'
-import CopyEmail from './CopyEmail'
+import EmailTile from './EmailTile'
 import EditorialHeadline from './EditorialHeadline'
 import Reveal from './Reveal'
 import styles from './Hero.module.css'
@@ -38,14 +38,11 @@ export default function Hero() {
 
         <Reveal className={styles.ctaBlock}>
           <div className={styles.cta}>
-            <a href={`mailto:${personal.email}`} className={styles.btnPrimary}>
-              <Icon name="mail" /> Email me
-            </a>
+            <EmailTile />
             <a href="#work" className={styles.btnGhost}>
               <Icon name="arrow-down" /> See my work
             </a>
           </div>
-          <CopyEmail className={styles.btnText}>Copy email address</CopyEmail>
         </Reveal>
       </div>
 

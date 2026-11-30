@@ -39,22 +39,7 @@
   flex-wrap: wrap;
 }
 
-.btnPrimary {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 15px;
-  font-weight: 600;
-  padding: 14px 28px;
-  background: var(--accent);
-  color: #fff;
-  border-radius: var(--radius-lg);
-  box-shadow: 0 8px 24px rgba(255,107,53,0.3);
-  transition: background 0.15s;
-}
-.btnPrimary, .btnGhost { font-family: inherit; cursor: pointer; }
-.btnPrimary:hover { background: var(--accent-dark); }
-.btnPrimary i { font-size: 17px; }
+.btnGhost { font-family: inherit; cursor: pointer; }
 
 .btnGhost {
   display: inline-flex;
