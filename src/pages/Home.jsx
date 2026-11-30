@@ -20,7 +20,7 @@ export default function Home() {
     <div className={styles.page}>
       <Helmet>
         <title>Apoorv Deshmukh | Product Manager</title>
-        <meta name="description" content="Apoorv Deshmukh — Senior Product Manager specializing in AI-native products, RAG systems, fintech, and logistics platforms." />
+        <meta name="description" content="Apoorv Deshmukh — Product Manager specializing in AI-native products, RAG systems, fintech, and logistics platforms." />
         <link rel="canonical" href="https://apoorvdeshmukh.netlify.app/" />
       </Helmet>
       <ScrollProgress progress={progress} />
