@@ -1,0 +1,50 @@
+/* Snug's own palette: cream card, sage logo, slate ink. Same in light and dark mode. */
+.pill,
+.logo { display: inline-flex; align-items: center; flex: none; }
+
+.pill {
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px 0 5px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #E4DCCB;
+  background: #FEFAF3;
+  color: #3F4252;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.pill:hover,
+.pill:focus-visible {
+  background: #FFFFFF;
+  border-color: #9AAF86;
+  box-shadow: 0 0 0 3px rgba(154, 175, 134, 0.35);
+}
+
+.mark { width: 30px; height: 30px; border-radius: 8px; display: block; }
+
+.word {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.arrow { font-size: 14px; opacity: 0.6; }
+
+/* Logo-only button: a 44px touch target around the app icon. */
+.logo {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+.logo .mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(228, 220, 203, 0.4);
+  transition: box-shadow 0.15s;
+}
+.logo:hover .mark,
+.logo:focus-visible .mark { box-shadow: 0 0 0 3px rgba(154, 175, 134, 0.55); }

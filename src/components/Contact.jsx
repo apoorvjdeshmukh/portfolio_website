@@ -30,7 +30,6 @@ export default function Contact() {
                 <Icon name="brand-linkedin" /> LinkedIn
               </a>
             </div>
-            <p className={styles.address}>{personal.email}</p>
           </div>
         </Reveal>
       </div>

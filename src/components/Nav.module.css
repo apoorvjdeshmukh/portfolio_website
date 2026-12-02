@@ -8,9 +8,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  row-gap: 8px;
-  padding: 11px clamp(20px, 5vw, 64px);
+  padding: 10px clamp(20px, 5vw, 64px);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   background: rgba(255, 248, 242, 0.82);
@@ -20,6 +18,7 @@
 @media (prefers-color-scheme: dark) {
   .nav { background: rgba(22, 13, 8, 0.82); }
 }
+
 .name {
   font-size: 15px;
   font-weight: 500;
@@ -27,76 +26,128 @@
   transition: color 0.15s;
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
+  min-height: 44px;
 }
 .name:hover { color: var(--accent); }
 
-.actions { display: none; }
+/* ---------- Desktop: icon rail ---------- */
+.rail { display: flex; align-items: center; gap: 4px; }
+.compact { display: none; }
 
-.links { display: flex; align-items: center; gap: 1.25rem; }
-.links a,
-.links button {
-  font-size: 13px;
-  color: var(--text-secondary);
+.icon {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
   display: flex;
   align-items: center;
-  gap: 5px;
-  min-height: 32px;
-  transition: color 0.15s;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  font-family: inherit;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: background 0.15s, color 0.15s;
 }
-.links a i,
-.links button i { font-size: 16px; }
-.links a:hover,
-.links button:hover { color: var(--text-primary); }
+.icon i { font-size: 22px; }
+.icon:hover,
+.icon:focus-visible { color: var(--text-primary); background: var(--accent-light); }
 
-.links .menuOnly { display: none; }
+/* The page you are on: accent colour plus a dot. */
+.iconActive { color: var(--accent); }
+.iconActive::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--accent);
+}
 
-.links a.contact,
-.contactSmall {
+/* Tooltip: only where a real pointer can hover, and for keyboard focus. */
+.tip {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--text-primary);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 5;
+}
+.icon:focus-visible .tip { opacity: 1; }
+@media (hover: hover) {
+  .icon:hover .tip { opacity: 1; }
+}
+
+.divider { width: 1px; height: 20px; background: var(--border-hover); margin: 0 10px; }
+
+.snug { margin-right: 4px; }
+
+.contact {
+  display: inline-flex;
+  align-items: center;
   padding: 5px 14px;
+  min-height: 36px;
   border-radius: var(--radius-pill);
   background: var(--accent-light);
   color: var(--accent-text);
+  font-size: 13px;
   font-weight: 600;
   transition: background 0.15s, color 0.15s;
 }
-.links a.contact:hover,
-.contactSmall:hover { background: var(--accent); color: #fff; }
+.contact:hover { background: var(--accent); color: #fff; }
+
+/* ---------- Phones: slim top bar + bottom dock ---------- */
+.dock { display: none; }
 
 @media (max-width: 919px) {
-  .nav { margin-bottom: 1rem; row-gap: 0; padding-top: 8px; padding-bottom: 8px; }
+  .nav { margin-bottom: 1rem; padding-top: 8px; padding-bottom: 8px; }
   .credential { display: none; }
-  .actions { display: flex; align-items: center; gap: 8px; }
-  .contactSmall, .menuButton {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-height: 44px; font-size: 13px;
+  .rail { display: none; }
+  .compact { display: flex; align-items: center; gap: 8px; }
+  .compact .contact { min-height: 44px; padding: 0 14px; }
+
+  .dock {
+    position: fixed;
+    left: 50%;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 46;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 6px;
+    border-radius: var(--radius-pill);
+    background: rgba(28, 18, 16, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
   }
-  .menuButton {
-    min-width: 68px; padding: 0 14px; border-radius: var(--radius-pill);
-    border: 1px solid var(--border-hover); background: transparent;
-    color: var(--text-primary); font-family: inherit; font-weight: 600; cursor: pointer;
+  .dockIcon {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(245, 237, 232, 0.78);
+    transition: background 0.2s, color 0.2s;
   }
-  .links { display: none; }
-  .linksOpen {
-    display: flex; flex-direction: column; align-items: stretch;
-    width: 100%; padding-top: 8px; max-height: calc(100vh - 72px); overflow-y: auto;
-  }
-  .linksOpen a,
-  .linksOpen button {
-    display: flex; align-items: center; gap: 8px; min-height: 48px;
-    padding: 0 4px; font-size: 15px; color: var(--text-primary); text-align: left;
-    background: none; border: 0; border-top: 1px solid var(--border);
-    font-family: inherit; cursor: pointer;
-  }
-  .linksOpen a.contact { display: none; }
+  .dockIcon i { font-size: 22px; }
+  .dockIcon .tip { display: none; }
+  .dockIconActive { background: rgba(255, 128, 80, 0.16); color: #FF8050; }
+  .dockDivider { width: 1px; height: 20px; background: rgba(255, 128, 80, 0.3); margin: 0 6px; }
 }
 
-/* A solid menu is easier to read than a see-through one. */
-@media (max-width: 919px) {
-  .nav:has(.linksOpen) { background: var(--bg); }
+@media (prefers-reduced-motion: reduce) {
+  .icon, .tip, .contact, .dockIcon { transition: none; }
 }
