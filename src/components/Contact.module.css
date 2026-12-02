@@ -57,6 +57,16 @@
 .btnGhost:hover { background: var(--bg-tertiary); color: var(--text-primary); }
 .btnGhost i { font-size: 17px; }
 
+/* The resume offer is a quiet line, so the main Email me button stays the one loud action. */
+.resume { margin-top: 1.25rem; font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+.resume a {
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.resume a:hover { color: var(--accent); }
+
 @media (max-width: 520px) {
   .section { padding-top: 84px; }
 }

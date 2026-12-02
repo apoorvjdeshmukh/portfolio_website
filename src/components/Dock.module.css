@@ -1,0 +1,56 @@
+/* Phones only. Desktop uses the icon rail in the top bar. */
+.dock { display: none; }
+
+@media (max-width: 919px) {
+  .dock {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 6px;
+    border-radius: var(--radius-pill);
+    background: rgba(28, 18, 16, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 128, 80, 0.26);
+  }
+
+  .floating {
+    position: fixed;
+    left: 50%;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 46;
+    transition: opacity 0.25s, transform 0.25s;
+  }
+  /* Handed over to the footer copy: fade down out of the way. */
+  .hidden {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 0.25s, transform 0.25s, visibility 0s linear 0.25s;
+  }
+
+  .inline { width: max-content; margin: 0 auto; }
+
+  .icon {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(245, 237, 232, 0.78);
+    transition: background 0.2s, color 0.2s;
+  }
+  .icon i { font-size: 22px; }
+  .iconActive { background: rgba(255, 128, 80, 0.16); color: #FF8050; }
+
+  .divider { width: 1px; height: 20px; background: rgba(255, 128, 80, 0.3); margin: 0 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating, .hidden, .icon { transition: none; }
+}

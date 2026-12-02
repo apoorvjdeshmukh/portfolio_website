@@ -104,50 +104,28 @@
   transition: background 0.15s, color 0.15s;
 }
 .contact:hover { background: var(--accent); color: #fff; }
+/* On the Contact section: the pill fills in. */
+.contactActive { background: var(--accent); color: #160D08; }
+.contactActive:hover { background: var(--accent-dark); color: #160D08; }
 
-/* ---------- Phones: slim top bar + bottom dock ---------- */
-.dock { display: none; }
-
+/* ---------- Phones: slim top bar (the icon dock lives in Dock.jsx) ---------- */
 @media (max-width: 919px) {
-  .nav { margin-bottom: 1rem; padding-top: 8px; padding-bottom: 8px; }
+  .nav {
+    margin-bottom: 1rem;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    transition: transform 0.25s;
+  }
   .credential { display: none; }
   .rail { display: none; }
   .compact { display: flex; align-items: center; gap: 8px; }
   .compact .contact { min-height: 44px; padding: 0 14px; }
 
-  .dock {
-    position: fixed;
-    left: 50%;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    transform: translateX(-50%);
-    z-index: 46;
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    padding: 6px;
-    border-radius: var(--radius-pill);
-    background: rgba(28, 18, 16, 0.94);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
-  }
-  .dockIcon {
-    position: relative;
-    width: 44px;
-    height: 44px;
-    border-radius: var(--radius-pill);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: rgba(245, 237, 232, 0.78);
-    transition: background 0.2s, color 0.2s;
-  }
-  .dockIcon i { font-size: 22px; }
-  .dockIcon .tip { display: none; }
-  .dockIconActive { background: rgba(255, 128, 80, 0.16); color: #FF8050; }
-  .dockDivider { width: 1px; height: 20px; background: rgba(255, 128, 80, 0.3); margin: 0 6px; }
+  /* Scrolling down tucks the bar away; scrolling up (or keyboard focus) brings it back. */
+  .barHidden { transform: translateY(-100%); }
+  .barHidden:focus-within { transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .icon, .tip, .contact, .dockIcon { transition: none; }
+  .icon, .tip, .contact, .nav { transition: none; }
 }
