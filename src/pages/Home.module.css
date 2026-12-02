@@ -1,2 +1,1 @@
 .page { min-height: 100vh; position: relative; }
-@media (max-width: 919px) { .page { padding-bottom: 76px; } }

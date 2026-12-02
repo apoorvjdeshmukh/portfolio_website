@@ -1,5 +1,7 @@
 .section { margin-bottom: 0; }
 
+.measure { height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+
 .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
 .header p { margin-bottom: 0 !important; }
 
