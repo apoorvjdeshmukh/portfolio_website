@@ -60,6 +60,15 @@
   animation: pulse 2s ease-in-out infinite;
 }
 
+/* Dark mode: a solid background keeps the text readable over the hero glow. */
+@media (prefers-color-scheme: dark) {
+  .available {
+    background: #10291B;
+    border-color: #2F8A57;
+    color: #9BF0BC;
+  }
+}
+
 @keyframes pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.45; transform: scale(0.8); }

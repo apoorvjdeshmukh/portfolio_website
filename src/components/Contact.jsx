@@ -2,14 +2,14 @@ import Icon from './Icon'
 import { personal } from '../data/content'
 import EmailTile from './EmailTile'
 import Reveal from './Reveal'
-import ResumeRequest from './ResumeRequest'
 import styles from './Contact.module.css'
+
+const resumeLink = `mailto:${personal.email}?subject=${encodeURIComponent('Resume request')}`
 
 export default function Contact() {
   return (
     <section className={styles.section} data-act="4" id="contact">
       <div className={styles.inner}>
-        <Reveal><ResumeRequest /></Reveal>
         <Reveal>
           <div className={styles.card}>
             <p className={styles.label}>Let's build something</p>
@@ -30,6 +30,10 @@ export default function Contact() {
                 <Icon name="brand-linkedin" /> LinkedIn
               </a>
             </div>
+            <p className={styles.resume}>
+              Looking for my resume?{' '}
+              <a href={resumeLink}>Email me</a> and I'll send the latest version.
+            </p>
           </div>
         </Reveal>
       </div>

@@ -1,23 +1,17 @@
 import { Link, useLocation } from 'react-router-dom'
 import Icon from './Icon'
 import SnugLink from './SnugLink'
+import Dock from './Dock'
 import { personal } from '../data/content'
+import { NAV_LINKS, getActiveId } from '../data/navLinks'
+import { useHideOnScroll } from '../hooks/useHideOnScroll'
+import { useFooterDockVisible } from '../hooks/useFooterDockVisible'
 import styles from './Nav.module.css'
 
 const [shortName, credential] = personal.name.split(', ')
 
-// Icon-only links. `group` splits them: on this site, then elsewhere.
-const LINKS = [
-  { id: 'work', label: 'Work', icon: 'layout-grid', to: '/#work', group: 'site' },
-  { id: 'experience', label: 'Experience', icon: 'briefcase', to: '/#experience', group: 'site' },
-  { id: 'blog', label: 'Blog', icon: 'notes', to: '/blog', group: 'site' },
-  { id: 'linkedin', label: 'LinkedIn', icon: 'brand-linkedin', href: personal.linkedin, external: true, group: 'elsewhere' },
-  { id: 'github', label: 'GitHub', icon: 'brand-github', href: personal.github, external: true, group: 'elsewhere' },
-  { id: 'email', label: 'Email', icon: 'mail', href: `mailto:${personal.email}`, group: 'elsewhere' },
-]
-
-function IconLink({ link, active, className, activeClassName }) {
-  const cls = `${className} ${active ? activeClassName : ''}`
+function IconLink({ link, active }) {
+  const cls = `${styles.icon} ${active ? styles.iconActive : ''}`
   const body = (
     <>
       <Icon name={link.icon} />
@@ -43,50 +37,47 @@ function IconLink({ link, active, className, activeClassName }) {
   )
 }
 
-// activeIndex: the home page's current section (2 = Work, 3 = Experience), when known.
+// activeIndex: the home page's current section (2 = Work, 3 = Experience, 4 = Contact), when known.
 export default function Nav({ activeIndex }) {
-  const { pathname } = useLocation()
-  const activeId = pathname.startsWith('/blog')
-    ? 'blog'
-    : pathname === '/' && activeIndex === 2 ? 'work'
-    : pathname === '/' && activeIndex === 3 ? 'experience'
-    : null
+  const { pathname, key } = useLocation()
+  const activeId = getActiveId(pathname, activeIndex)
+  const barHidden = useHideOnScroll()
+  const footerDockShowing = useFooterDockVisible(key)
 
-  const renderGroup = (group, cls, activeCls) =>
-    LINKS.filter((l) => l.group === group).map((l) => (
-      <IconLink key={l.id} link={l} active={l.id === activeId} className={cls} activeClassName={activeCls} />
+  const group = (name) =>
+    NAV_LINKS.filter((l) => l.group === name).map((l) => (
+      <IconLink key={l.id} link={l} active={l.id === activeId} />
     ))
+
+  const contactCls = `${styles.contact} ${activeId === 'contact' ? styles.contactActive : ''}`
+  const contactProps = { to: '/#contact', className: contactCls, 'aria-current': activeId === 'contact' ? 'true' : undefined }
 
   return (
     <>
-      <nav className={styles.nav} aria-label="Primary">
+      <nav className={`${styles.nav} ${barHidden ? styles.barHidden : ''}`} aria-label="Primary">
         <Link to="/" className={styles.name}>
           {shortName}
           {credential && <span className={styles.credential}>, {credential}</span>}
         </Link>
 
         <div className={styles.rail}>
-          {renderGroup('site', styles.icon, styles.iconActive)}
+          {group('site')}
           <span className={styles.divider} aria-hidden="true" />
-          {renderGroup('elsewhere', styles.icon, styles.iconActive)}
+          {group('elsewhere')}
           <span className={styles.divider} aria-hidden="true" />
           <SnugLink placement="nav" className={styles.snug} />
-          <Link to="/#contact" className={styles.contact}>Contact</Link>
+          <Link {...contactProps}>Contact</Link>
         </div>
 
         <div className={styles.compact}>
           <SnugLink variant="logo" placement="nav" />
-          <Link to="/#contact" className={styles.contact}>Contact</Link>
+          <Link {...contactProps}>Contact</Link>
         </div>
       </nav>
 
-      {/* Phones: the icon links move to a floating dock. It sits outside <nav>
-          because the blurred bar above would otherwise trap a fixed child. */}
-      <nav className={styles.dock} aria-label="Sections and profiles">
-        {renderGroup('site', styles.dockIcon, styles.dockIconActive)}
-        <span className={styles.dockDivider} aria-hidden="true" />
-        {renderGroup('elsewhere', styles.dockIcon, styles.dockIconActive)}
-      </nav>
+      {/* Phones: the icon links float at the bottom, and hand over to the footer's copy.
+          Outside <nav> because the blurred bar above would trap a fixed child. */}
+      <Dock floating hidden={footerDockShowing} activeId={activeId} />
     </>
   )
 }
