@@ -89,3 +89,6 @@
 .back { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 600; color: var(--accent-text); }
 
 @media (max-width: 640px) { .container { padding: 1.5rem 1rem 3rem; } }
+
+/* Phones: the page ends at the footer dock, with nothing to scroll to below it. */
+@media (max-width: 919px) { .container { padding-bottom: 0; } }

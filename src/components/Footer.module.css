@@ -37,7 +37,8 @@
 
 /* On phones the icon dock floats at the bottom; leave room so it never covers the footer. */
 @media (max-width: 919px) {
-  .footer { padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
+  /* The page ends with the footer dock resting exactly where the floating one sits. */
+  .footer { padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
   /* Phones: copyright, then the dock, centred. The dock replaces the icon row. */
   .links { display: none; }
   .inner { flex-direction: column; align-items: center; gap: 18px; text-align: center; }

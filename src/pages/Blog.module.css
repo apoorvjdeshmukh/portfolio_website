@@ -25,3 +25,6 @@
 .readMore i { font-size: 14px; }
 
 @media (max-width: 640px) { .container { padding: 1.5rem 1rem 3rem; } }
+
+/* Phones: the page ends at the footer dock, with nothing to scroll to below it. */
+@media (max-width: 919px) { .container { padding-bottom: 0; } }

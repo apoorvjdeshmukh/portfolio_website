@@ -49,17 +49,16 @@ export default function Recommendations() {
 
   return (
     <Reveal as="section" className={styles.section}>
-      {/* Hidden offscreen container used only to measure all card heights on mount */}
-      <div
-        ref={measureRef}
-        aria-hidden="true"
-        style={{ position: 'absolute', visibility: 'hidden', pointerEvents: 'none', width: 'inherit' }}
-      >
-        {recommendations.map((rec, i) => (
-          <div key={i} className={styles.card}>
-            <CardContent r={rec} />
-          </div>
-        ))}
+      {/* Invisible copy of every card, only to measure the tallest on mount. The
+          zero-height wrapper keeps it from adding scrollable space to the page. */}
+      <div aria-hidden="true" className={styles.measure}>
+        <div ref={measureRef}>
+          {recommendations.map((rec, i) => (
+            <div key={i} className={styles.card}>
+              <CardContent r={rec} />
+            </div>
+          ))}
+        </div>
       </div>
 
       <div className={styles.header}>

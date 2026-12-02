@@ -149,3 +149,6 @@
 .nextThumb { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; border-radius: var(--radius-md); background: #FFE4D0; }
 .nextCard .company { align-self: flex-start; }
 @media (max-width: 640px) { .contents ol { columns: 1; } }
+
+/* Phones: the page ends at the footer dock, with nothing to scroll to below it. */
+@media (max-width: 919px) { .container { padding-bottom: 0; } }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-// True while the footer's own dock is (nearly) on screen, so the floating dock
+// True while the footer's own dock is on screen, so the floating dock
 // can fade out and the footer one takes over. `key` re-runs this on page change.
 export function useFooterDockVisible(key) {
   const [visible, setVisible] = useState(false)
@@ -11,11 +11,9 @@ export function useFooterDockVisible(key) {
       setVisible(false)
       return undefined
     }
-    // Start the handover a little before the footer dock reaches the screen edge.
-    const io = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
-      { rootMargin: '0px 0px 90px 0px' },
-    )
+    // Hand over the moment the footer dock appears: it ends the page in the same
+    // spot, so starting any earlier would leave a stretch with no dock at all.
+    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting))
     io.observe(el)
     return () => io.disconnect()
   }, [key])
