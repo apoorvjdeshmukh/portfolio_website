@@ -25,7 +25,7 @@ export default function Home() {
       </Helmet>
       <ScrollProgress progress={progress} />
       <Wayfinding activeIndex={activeIndex} mobile={mobile} progress={progress} goToSection={goToSection} />
-      <Nav />
+      <Nav activeIndex={activeIndex} />
       <main>
         <Hero />
         <Metrics />

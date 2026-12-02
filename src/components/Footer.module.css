@@ -6,7 +6,7 @@
 .inner {
   max-width: 900px;
   margin: clamp(60px, 9vw, 110px) auto 0;
-  padding-top: 28px;
+  padding-top: 20px;
   border-top: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
@@ -17,14 +17,27 @@
 
 .name { font-size: 13px; color: var(--text-tertiary); }
 
-.links { display: flex; gap: 18px; align-items: center; font-size: 13px; }
-.links a,
-.links button {
+.links { display: flex; gap: 4px; align-items: center; }
+.iconLink {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: var(--text-secondary);
-  transition: color 0.15s;
-  background: none; border: none; padding: 0; cursor: pointer; font-family: inherit; font-size: inherit;
+  transition: color 0.15s, background 0.15s;
+  background: none; border: none; padding: 0; cursor: pointer; font-family: inherit;
 }
-.links a:hover,
-.links button:hover { color: var(--accent); }
+.iconLink i { font-size: 22px; }
+.iconLink:hover,
+.iconLink:focus-visible { color: var(--accent); background: var(--accent-light); }
+
+.divider { width: 1px; height: 20px; background: var(--border-hover); margin: 0 10px; }
+
+/* On phones the icon dock floats at the bottom; leave room so it never covers the footer. */
+@media (max-width: 919px) {
+  .footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+}
 
 @media (max-width: 520px) { .inner { flex-direction: column; align-items: flex-start; } }
