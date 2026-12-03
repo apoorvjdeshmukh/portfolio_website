@@ -256,10 +256,14 @@ export const experience = [
   },
 ]
 
+// `url` is the issuer's public record; entries with one get a "Verify" link.
 export const certifications = [
-  'Certified Scrum Product Owner (CSPO) — Scrum Alliance',
-  'Generative AI for Product Managers — IBM',
-  'Building AI-Powered Products — IBM',
+  {
+    name: 'Certified Scrum Product Owner (CSPO) — Scrum Alliance',
+    url: 'https://certification.scrumalliance.org/accounts/1490094/certifications/1743215',
+  },
+  { name: 'Generative AI for Product Managers — IBM' },
+  { name: 'Building AI-Powered Products — IBM' },
 ]
 
 export const education = [

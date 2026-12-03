@@ -52,8 +52,25 @@ export default function Experience() {
             <p className="section-label">Certifications</p>
             <ul className={styles.certList}>
               {certifications.map(c => (
-                <li key={c} className={styles.certItem}>
-                  <Icon name="certificate" />{c}
+                <li key={c.name} className={styles.certItem}>
+                  <Icon name="certificate" />
+                  <span>
+                    {c.name}
+                    {c.url && (
+                      <>
+                        {' '}
+                        <a
+                          href={c.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.verify}
+                          aria-label={`Verify ${c.name} (opens in a new tab)`}
+                        >
+                          Verify <Icon name="arrow-up-right" />
+                        </a>
+                      </>
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>
