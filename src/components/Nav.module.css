@@ -19,7 +19,11 @@
   .nav { background: rgba(22, 13, 8, 0.82); }
 }
 
-.name {
+.brand { display: flex; align-items: center; }
+
+.name,
+.comma,
+.cert {
   font-size: 15px;
   font-weight: 500;
   color: var(--text-primary);
@@ -28,7 +32,11 @@
   align-items: center;
   min-height: 44px;
 }
-.name:hover { color: var(--accent); }
+.name:hover,
+.cert:hover { color: var(--accent); }
+.cert { gap: 8px; }
+.cert:hover .credential { text-decoration: underline; text-underline-offset: 3px; }
+.badge { display: block; width: 44px; height: 44px; }
 
 /* ---------- Desktop: icon rail ---------- */
 .rail { display: flex; align-items: center; gap: 4px; }
@@ -114,12 +122,18 @@
     margin-bottom: 1rem;
     padding-top: 8px;
     padding-bottom: 8px;
+    gap: 8px;
     transition: transform 0.25s;
   }
-  .credential { display: none; }
+  .brand { min-width: 0; }
+  .name { font-size: 14px; line-height: 1.3; }
+  /* Phones: the badge alone stands in for ", CSPO". */
+  .comma, .credential { display: none; }
+  .cert { flex-shrink: 0; margin-left: 6px; }
+  .badge { width: 36px; height: 36px; }
   .rail { display: none; }
-  .compact { display: flex; align-items: center; gap: 8px; }
-  .compact .contact { min-height: 44px; padding: 0 14px; }
+  .compact { display: flex; flex-shrink: 0; align-items: center; gap: 6px; }
+  .compact .contact { min-height: 44px; padding: 0 12px; }
 
   /* Scrolling down tucks the bar away; scrolling up (or keyboard focus) brings it back. */
   .barHidden { transform: translateY(-100%); }
@@ -127,5 +141,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .icon, .tip, .contact, .nav { transition: none; }
+  .icon, .tip, .contact, .nav, .name, .cert { transition: none; }
 }

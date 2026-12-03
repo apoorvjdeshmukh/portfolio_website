@@ -1,4 +1,9 @@
+// Scrum Alliance's public record, linked from the top bar and the Certifications list.
+const cspoCertificateUrl =
+  'https://certification.scrumalliance.org/accounts/1490094/certifications/1743215'
+
 export const personal = {
+  credentialUrl: cspoCertificateUrl,
   name: 'Apoorv Jain Deshmukh, CSPO',
   title: 'Product Manager',
   location: 'New York, NY',
@@ -273,7 +278,7 @@ export const experience = [
 export const certifications = [
   {
     name: 'Certified Scrum Product Owner (CSPO) — Scrum Alliance',
-    url: 'https://certification.scrumalliance.org/accounts/1490094/certifications/1743215',
+    url: cspoCertificateUrl,
   },
   { name: 'Generative AI for Product Managers — IBM' },
   { name: 'Building AI-Powered Products — IBM' },
