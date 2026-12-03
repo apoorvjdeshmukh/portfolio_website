@@ -16,7 +16,21 @@
 .eduSchool { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
 .certList { list-style: none; display: flex; flex-direction: column; gap: 6px; }
 .certItem { font-size: 12px; color: var(--text-secondary); display: flex; align-items: flex-start; gap: 6px; line-height: 1.5; }
-.certItem i { font-size: 14px; color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+.certItem > i { font-size: 14px; color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+.verify {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  /* A taller tap target on phones without changing the line spacing. */
+  padding: 8px 4px;
+  margin: -8px -4px;
+}
+.verify:hover { color: var(--accent); }
 @media (max-width: 640px) {
   .item { grid-template-columns: 1fr; gap: 0.5rem; }
   .bottom { grid-template-columns: 1fr; }
