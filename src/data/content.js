@@ -172,6 +172,19 @@ export const projects = [
     win: 'Built and shipped a free, open-source interview prep tool solo — round-specific prep, a reusable STAR story bank, and a one-page Day Before Brief. Self-hosted for cents per campaign versus $100+ subscriptions.',
   },
   {
+    id: 'darija',
+    thumb: '/thumbs/darija.svg',
+    thumbAlt: 'Darija Travel Companion translate screen: "How much is this?" to "Bshhal hada?"',
+    domains: ['AI', 'Consumer'],
+    related: ['payment-recon', 'pitch'],
+    title: 'Darija Travel Companion',
+    company: 'Personal Project',
+    companyType: 'personal',
+    tags: ['AI / ML', 'Personal Project', '0-to-1', 'Evals'],
+    platform: 'Vanilla JS · Vercel Functions · OpenAI',
+    win: 'Built a two-way English/Hindi ↔ Moroccan Darija translator and phrasebook for a family trip, solo, in a day. Came back months later with an eval harness that caught a real Modern-Standard-Arabic regression before the next trip needed it.',
+  },
+  {
     id: 'logixa-warehouse',
     thumb: '/thumbs/logixa-warehouse.jpg',
     thumbAlt: 'Logixa Warehouse tablet screens',
@@ -722,5 +735,54 @@ export const caseStudies = {
       },
     ],
     bigWin: 'Designed and measured an AI agent with a human approval step: 74% to 100% fully resolved on 50 labeled cases (tuned on the same cases), 0 unapproved writes, and every miss explained. Personal project on synthetic data, not production work.',
+  },
+  'darija': {
+    title: 'Darija Travel Companion',
+    company: 'Personal Project',
+    companyType: 'personal',
+    role: 'Solo builder, product and prompt design, built end-to-end with Claude Code',
+    timeline: '1-day build, Jul 2026 · eval harness added Nov 2026',
+    platform: 'Vanilla JS · Vercel Functions · OpenAI gpt-4o-mini',
+    tags: ['0-to-1', 'AI / ML', 'Personal Project', 'Evals'],
+    tldr: `Google Translate didn't support Darija at all — not a dialect option, not even a rough approximation. And despite Morocco's heavy French and Arabic influence, Darija is still what locals actually speak day to day, not French or formal Arabic. So I built a small two-way translator (English or Hindi, to and from Darija) plus a phrasebook, for a family trip. Text-to-speech, a passphrase gate so a shared link can't run up someone else's OpenAI bill, and — three months later, back from the trip — an eval harness to check the translations were actually right rather than eyeballed.`,
+    metrics: [
+      { value: '4.83–4.88/5', label: 'Avg translation quality judged across 24 held-out Darija test phrases' },
+      { value: '1 day', label: 'Solo build and ship, Jul 2026' },
+      { value: '$0', label: 'Hosting cost — static frontend plus one serverless function' },
+      { value: '20/hr', label: 'Per-IP rate limit behind the passphrase gate' },
+    ],
+    diagram: 'darija',
+    diagramLabel: 'How a translation moves',
+    screenshots: [
+      { src: '/darija/translate.jpg', alt: 'Translate screen: "How much does this cost?" translated to "Bshhal hada?" with Arabic script and a Pronounce button' },
+      { src: '/darija/phrasebook.jpg', alt: 'Phrasebook screen showing Greetings: Hello, Good morning, How are you, each with English, Darija and Arabic script' },
+    ],
+    sections: [
+      {
+        heading: 'The problem',
+        content: `Two weeks in Morocco, traveling with family who don't speak Darija or Arabic script. Google Translate doesn't have Darija as a language at all — the closest options are Modern Standard Arabic (MSA), the formal pan-Arab register taught in school and used in news broadcasts, or French, left over from the colonial period and still widely used in business and government. Both are understood in Morocco.\n\nNeither is what you actually hear on the street. **Despite that French and Arabic influence, Darija is still the language locals actually speak** — at home, in the souk, with friends. A visitor who defaults to French or MSA will be understood, but won't sound like they're speaking the way Moroccans speak to each other, and won't understand it coming back the other way: ask a translator to render spoken Darija into English and it has no idea what "bshhal" or "3afak" mean.\n\nI didn't need a general-purpose translator covering a language Google already handles well. I needed **the one Moroccans actually use, plus a passphrase so a shared family link couldn't be abused.**`,
+      },
+      {
+        heading: 'Why a dialect with no translate option is hard',
+        content: `With no Darija model to call, the only option was prompting a general LLM (gpt-4o-mini) to produce Darija specifically — and Darija shares a script and plenty of vocabulary with MSA, which is exactly why a model trained mostly on MSA text quietly drifts back to it. "How much does this cost" is **"bshhal"** or **"chhal"** in Darija; MSA uses **"bikam"** or **"kam"**. The question word for "where" is **"fin"** in Darija versus **"ayna"** in MSA. These aren't typos the model gets a little wrong, they're the whole difference between a dialect and the formal register — and without something checking for it, a prompt can pass every obvious smell test while still defaulting to MSA on specific words.`,
+      },
+      {
+        heading: 'Keeping a shared link from costing money',
+        content: `The app isn't meant to be publicly discoverable — no sign-up, no accounts, just a link shared with family. That's also the risk: anyone who finds it could call the translate endpoint and run up the OpenAI bill behind it. The fix is layered, not clever: \`robots.txt\` and a \`noindex\` tag keep it out of search engines, a lightweight passphrase (checked server-side, not just in the UI) keeps random visitors out, and the serverless function itself rate-limits per IP and caps input length regardless. None of it is real authentication — it's "don't let a leaked link cost money," which is the actual threat model for a family trip app, not a security product.`,
+      },
+      {
+        heading: 'Proving it, not assuming it',
+        content: `The app shipped in a day and worked fine by eye. Three months later, with the trip behind me, I came back and built a small eval harness instead of trusting that impression: 24 hand-written test phrases across greetings, directions, food, and shopping, each tagged with the Darija markers I expected and the MSA markers that would mean the prompt had drifted. Two models (gpt-4o-mini and gpt-4o), an LLM judge scoring correctness, plus a heuristic flag for MSA vocabulary leaking into Darija output.\n\nIt found a real bug: **the "how much" cases were drifting toward MSA phrasing.** That's a one-line prompt fix, but I wouldn't have caught it without a test set built to surface exactly that failure mode, not generic translation quality.`,
+      },
+      {
+        heading: 'Small decisions that mattered',
+        content: `**History stays on-device.** Recent translations are saved to \`localStorage\`, not a shared account — each family member's device keeps its own, since the link itself is shared. **TTS, not a gender picker.** Most phones ship exactly one Arabic voice, so an early male/female voice toggle was removed for a single "Pronounce" button that just uses whatever the device has. **The mic chased three separate Safari bugs**, each the same root cause: iOS ties \`SpeechRecognition\` to system dictation, which doesn't reliably start or stop itself the way desktop Chrome does. Fixing it took a short user-facing warning, not a cleverer API call: Darija speech-to-text on a phone just isn't that accurate yet, so the hint says so and nudges toward typing instead.`,
+      },
+      {
+        heading: 'What I\'d do differently',
+        content: `Run the eval before the trip, not after — the MSA-drift bug shipped in the version my family actually used. More held-out cases per category would make the 4.83–4.88 score more trustworthy; 24 phrases is enough to catch an obvious regression, not enough to be a confident benchmark. And the per-IP rate limit resets on every cold serverless instance, which is a known, accepted gap for a two-person travel app and would need a real store (Redis, a database) for anything with more than a handful of users.`,
+      },
+    ],
+    bigWin: 'Shipped a travel translator and phrasebook for a real family trip, solo, in a day — then came back months later to replace "it seemed fine" with a measured eval that caught a genuine Darija-vs-MSA regression before the next trip needed it.',
   },
 }

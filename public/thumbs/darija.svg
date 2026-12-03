@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Georgia, 'Times New Roman', serif">
+  <rect width="640" height="400" fill="#EEE7D8"/>
+  <defs>
+    <pattern id="stripe" width="16" height="16" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="16" fill="#1C4A4D"/>
+      <rect x="8" width="8" height="16" fill="#C1852A"/>
+    </pattern>
+  </defs>
+  <rect x="48" y="52" width="544" height="8" fill="url(#stripe)"/>
+  <text x="48" y="130" font-size="46" font-weight="700" fill="#1C4A4D">Darija Travel</text>
+  <text x="48" y="178" font-size="46" font-weight="700" fill="#1C4A4D">Companion</text>
+  <g font-family="-apple-system, Segoe UI, Roboto, sans-serif">
+    <rect x="48" y="214" width="236" height="56" rx="12" fill="#fffdf8" stroke="#c9bd9e" stroke-width="2"/>
+    <text x="70" y="249" font-size="20" fill="#3a3a34">How much is this?</text>
+    <rect x="300" y="214" width="292" height="56" rx="12" fill="#1C4A4D"/>
+    <text x="322" y="249" font-size="20" font-weight="700" fill="#fffdf8">Bshhal hada?</text>
+
+    <rect x="48" y="284" width="544" height="56" rx="12" fill="#fffdf8" stroke="#c9bd9e" stroke-width="2"/>
+    <text x="70" y="313" font-size="18" fill="#3a3a34" text-anchor="start">بشحال هادا؟</text>
+    <text x="548" y="319" font-size="22" text-anchor="end">🔊</text>
+  </g>
+</svg>

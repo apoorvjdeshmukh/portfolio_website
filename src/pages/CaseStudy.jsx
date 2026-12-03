@@ -13,6 +13,7 @@ import FintechMpDiagram from '../components/diagrams/FintechMpDiagram'
 import UnionPlatformDiagram from '../components/diagrams/UnionPlatformDiagram'
 import SnugFlowDiagram from '../components/diagrams/SnugFlowDiagram'
 import PaymentReconFlowDiagram from '../components/diagrams/PaymentReconFlowDiagram'
+import DarijaFlowDiagram from '../components/diagrams/DarijaFlowDiagram'
 import Contact from '../components/Contact'
 import Reveal from '../components/Reveal'
 import CaseSections, { CaseContents } from '../components/CaseSections'
@@ -27,6 +28,7 @@ const diagrams = {
   'union-platform': UnionPlatformDiagram,
   'snug': SnugFlowDiagram,
   'payment-recon': PaymentReconFlowDiagram,
+  'darija': DarijaFlowDiagram,
 }
 
 const WORDS_PER_MINUTE = 230
