@@ -55,10 +55,25 @@ export default function Nav({ activeIndex }) {
   return (
     <>
       <nav className={`${styles.nav} ${barHidden ? styles.barHidden : ''}`} aria-label="Primary">
-        <Link to="/" className={styles.name}>
-          {shortName}
-          {credential && <span className={styles.credential}>, {credential}</span>}
-        </Link>
+        <div className={styles.brand}>
+          <Link to="/" className={styles.name}>{shortName}</Link>
+          {credential && (
+            <>
+              <span className={styles.comma}>,&nbsp;</span>
+              {/* The letters and the badge are one link to the certificate. */}
+              <a
+                href={personal.credentialUrl}
+                className={styles.cert}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Verify ${credential} certification (opens in a new tab)`}
+              >
+                <span className={styles.credential}>{credential}</span>
+                <img className={styles.badge} src="/cspo-badge.png" alt="" width="44" height="44" />
+              </a>
+            </>
+          )}
+        </div>
 
         <div className={styles.rail}>
           {group('site')}
